@@ -9,7 +9,14 @@ watch_groups:
 # 轮询间隔（秒）
 poll_interval_seconds: 3
 
-# LLM 配置
+# 启动时读取最近 N 条当前聊天窗口里的历史消息，并执行正常回复流程。
+# 这些消息仍会经过 Processor 的自我回显/ignore_senders 判断，避免回复自己。
+startup_recent_messages: 5
+
+# 兼容旧开关：当 startup_recent_messages 为 0 时才生效。
+process_existing_on_start: false
+
+# 文本 LLM 配置：普通文字消息继续调用 DeepSeek
 # API Key 不要写在这里，写入 .env：
 #   DEEPSEEK_API_KEY=你的 key
 llm:
@@ -30,6 +37,26 @@ llm:
   max_tokens: 200
   temperature: 0.7
   timeout_seconds: 30
+
+# 多模态 LLM 配置：图片/动图等多模态消息调用 Qwen 系列，不走 DeepSeek
+# API Key 不要写在这里，写入 .env：
+#   DASHSCOPE_API_KEY=你的 key
+# 可选：
+#   QWEN_VL_MODEL=qwen-vl-plus
+#   QWEN_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+multimodal_llm:
+  enabled: true
+  provider: "qwen"
+  api_key_env: "DASHSCOPE_API_KEY"
+  model: "qwen-vl-plus"
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+  json_mode: true
+  thinking: "disabled"
+
+  max_tokens: 300
+  temperature: 0.7
+  timeout_seconds: 60
 
 # 回复策略
 reply_policy:

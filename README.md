@@ -71,7 +71,7 @@ pip install -r requirements.txt
 
 ### 2. 配置 API Key
 
-复制示例文件并填入你的 DeepSeek API Key：
+复制示例文件并填入你的 DeepSeek 和 Qwen/DashScope API Key：
 
 ```bash
 cp .env.example .env
@@ -83,6 +83,10 @@ cp .env.example .env
 DEEPSEEK_API_KEY=your_api_key_here
 DEEPSEEK_MODEL=deepseek-chat
 DEEPSEEK_BASE_URL=https://api.deepseek.com
+
+DASHSCOPE_API_KEY=your_dashscope_api_key_here
+QWEN_VL_MODEL=qwen-vl-plus
+QWEN_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
 ```
 
 ### 3. 配置监控群组
