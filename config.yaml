@@ -1,0 +1,43 @@
+# 企业微信自动回复配置
+# -----------------------------------------------
+
+# 要监控的群聊名称列表（精确匹配）
+# 空列表 [] 表示监控所有会话
+watch_groups:
+  - "helli"   # 测试用，改为你实际的群名
+
+# 轮询间隔（秒）
+poll_interval_seconds: 3
+
+# LLM 配置
+# API Key 不要写在这里，写入 .env：
+#   DEEPSEEK_API_KEY=你的 key
+llm:
+  enabled: true
+  provider: "deepseek"
+  api_key_env: "DEEPSEEK_API_KEY"
+  model: "deepseek-chat"
+  base_url: "https://api.deepseek.com"
+
+  # 强制模型按 JSON 返回，并禁用 thinking，避免输出半截 JSON。
+  json_mode: true
+  thinking: "disabled"
+
+  # 回复风格和调用参数
+  system_prompt: "你是企业微信群里的友好专业助手。回复要简洁、自然、中文；不确定的信息不要编造，先追问或说明需要确认。"
+  max_history_turns: 5
+  max_reply_chars: 100
+  max_tokens: 200
+  temperature: 0.7
+  timeout_seconds: 30
+
+# 回复策略
+reply_policy:
+  # 建议填你的企业微信昵称，避免机器人读到自己发出的消息后自我触发。
+  ignore_senders: []
+
+  # 同一个群里，同一个用户两次自动回复之间的最小间隔，防止刷屏。
+  cooldown_seconds_per_user: 3
+
+  # true 时只在日志里打印将要回复的内容，不实际发送。
+  dry_run: false

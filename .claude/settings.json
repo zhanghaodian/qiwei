@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip3 show *)",
+      "Read(//Applications/**)",
+      "Bash(defaults read *)",
+      "Bash(pip3 install *)",
+      "Bash(python3 probe_ax.py)",
+      "Bash(python3 -)",
+      "Bash(lsappinfo list *)",
+      "Bash(osascript -e 'tell application \"System Events\" to get unix id of \\(processes whose bundle identifier is \"com.tencent.WeWorkMac\"\\)')",
+      "Bash(osascript)",
+      "Read(//Users/youfangdajiankang/Library/Containers/com.tencent.WeWorkMac/**)",
+      "Bash(xargs -I{} basename {})",
+      "Bash(python3 -c \"import yaml; print\\('ok'\\)\")",
+      "Bash(python3 -c \"import sys; print\\(sys.executable\\)\")",
+      "Bash(/Users/youfangdajiankang/miniconda3/bin/python3 main.py)"
+    ]
+  }
+}
